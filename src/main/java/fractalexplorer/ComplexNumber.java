@@ -47,7 +47,14 @@ public class ComplexNumber {
 
     public double modulus() {
         return Math.sqrt(real * real + imaginary * imaginary);
-        
+
+    }
+
+    public ComplexNumber square() {
+        double newReal = real * real - imaginary * imaginary;
+        double newImaginary = 2 * real * imaginary;
+
+        return new ComplexNumber(newReal, newImaginary);
     }
 
 }
