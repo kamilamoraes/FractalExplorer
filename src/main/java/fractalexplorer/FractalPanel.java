@@ -11,6 +11,7 @@ public class FractalPanel extends JPanel {
 
     private final Mandelbrot mandelbrot = new Mandelbrot();
     private final CoordinateMapper mapper = new CoordinateMapper();
+    private final ColorPalette colorPalette = new ColorPalette();
 
     public FractalPanel() {
         setBackground(Color.BLACK);
@@ -46,15 +47,9 @@ public class FractalPanel extends JPanel {
 
                 int iterations = mandelbrot.calculateIterations(c);
 
-                int color;
+                Color pixelColor = colorPalette.getColor(iterations, 100);
 
-                if (iterations == 100) {
-                    color = Color.BLACK.getRGB();
-                } else {
-                    color = Color.WHITE.getRGB();
-                }
-
-                image.setRGB(x, y, color);
+                image.setRGB(x, y, pixelColor.getRGB());
             }
         }
 
