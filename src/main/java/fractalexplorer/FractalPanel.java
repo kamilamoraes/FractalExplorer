@@ -17,6 +17,16 @@ public class FractalPanel extends JPanel {
         setBackground(Color.BLACK);
     }
 
+    public void setZoom(double zoom) {
+        mapper.setZoom(zoom);
+        repaint();
+    }
+
+    public void setCenter(double real, double imaginary) {
+        mapper.setCenter(real, imaginary);
+        repaint();
+    }
+
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
