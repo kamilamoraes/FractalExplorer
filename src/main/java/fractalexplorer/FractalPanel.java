@@ -5,12 +5,13 @@ import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
+import java.awt.image.BufferedImage;
 
-public class FractalPanel extends JPanel{
+public class FractalPanel extends JPanel {
 
     private final Mandelbrot mandelbrot = new Mandelbrot();
     private final CoordinateMapper mapper = new CoordinateMapper();
-    
+
     public FractalPanel() {
         setBackground(Color.BLACK);
     }
@@ -25,9 +26,15 @@ public class FractalPanel extends JPanel{
             RenderingHints.KEY_ANTIALIASING,
             RenderingHints.VALUE_ANTIALIAS_ON
         );
-        
+
         int width = getWidth();
         int height = getHeight();
+
+        BufferedImage image = new BufferedImage(
+            width,
+            height,
+            BufferedImage.TYPE_INT_RGB
+        );
 
         for (int x = 0; x < width; x++) {
             for (int y = 0; y < height; y++) {
@@ -39,19 +46,20 @@ public class FractalPanel extends JPanel{
 
                 int iterations = mandelbrot.calculateIterations(c);
 
+                int color;
+
                 if (iterations == 100) {
-                    g2d.setColor(Color.BLACK);
+                    color = Color.BLACK.getRGB();
                 } else {
-                    g2d.setColor(Color.WHITE);
+                    color = Color.WHITE.getRGB();
                 }
 
-                g2d.fillRect(x, y, 1, 1);
-
+                image.setRGB(x, y, color);
             }
         }
+
+        g2d.drawImage(image, 0, 0, null);
 
         g2d.dispose();
     }
 }
-
-   
