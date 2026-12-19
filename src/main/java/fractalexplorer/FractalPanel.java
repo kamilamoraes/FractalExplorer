@@ -47,7 +47,7 @@ public class FractalPanel extends JPanel {
 
                 int iterations = mandelbrot.calculateIterations(c);
 
-                Color pixelColor = colorPalette.getColor(iterations, 100);
+                Color pixelColor = colorPalette.getColor(iterations, mandelbrot.getMaxIterations());
 
                 image.setRGB(x, y, pixelColor.getRGB());
             }
